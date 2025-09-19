@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36511.14 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BibliotecaApp", "BibliotecaApp\BibliotecaApp.csproj", "{1B272ED5-DEDF-4A0A-A128-DCB7A3F04B1A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1B272ED5-DEDF-4A0A-A128-DCB7A3F04B1A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1B272ED5-DEDF-4A0A-A128-DCB7A3F04B1A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1B272ED5-DEDF-4A0A-A128-DCB7A3F04B1A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1B272ED5-DEDF-4A0A-A128-DCB7A3F04B1A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {E9D7CE24-2279-4968-8CEF-5B253A7C3070}
+	EndGlobalSection
+EndGlobal
