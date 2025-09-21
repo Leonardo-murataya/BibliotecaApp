@@ -2,62 +2,259 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="BibliotecaApp.MainPage"
-             Title="Mi Biblioteca">
+             Title="Mi Biblioteca"
+             BackgroundColor="{StaticResource DarkBackground}">
 
     <Grid>
         <ScrollView>
-            <StackLayout>
-                <!-- Campo de búsqueda -->
-                <Frame BackgroundColor="LightGray" HasShadow="True" Margin="10" CornerRadius="8">
-                    <StackLayout>
-                        <Label Text="Buscar por título:" FontSize="14" FontAttributes="Bold"/>
-                        <Entry x:Name="EntryBuscar" Placeholder="Ingrese el título a buscar.."
-                               TextChanged="EntryBuscar_TextChanged" ClearButtonVisibility="WhileEditing"/>
+            <StackLayout Spacing="20" Padding="16">
+                <!-- Header con título -->
+                <Frame BackgroundColor="{StaticResource CardBackground}" 
+                       BorderColor="{StaticResource Primary}" 
+                       CornerRadius="16" 
+                       HasShadow="True" 
+                       Padding="20">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <StackLayout Grid.Column="0">
+                            <Label Text="📚 Mi Biblioteca Digital" 
+                                   Style="{StaticResource TitleLabel}" 
+                                   FontSize="22"/>
+                            <Label Text="Gestiona tu colección de libros" 
+                                   Style="{StaticResource SubtitleLabel}" 
+                                   FontSize="14"/>
+                        </StackLayout>
+                        
+                        <!-- Indicador de brillo neón -->
+                        <BoxView Grid.Column="1" 
+                                 BackgroundColor="{StaticResource Primary}" 
+                                 WidthRequest="4" 
+                                 HeightRequest="40" 
+                                 CornerRadius="2"/>
+                    </Grid>
+                </Frame>
+
+                <!-- Campo de búsqueda mejorado -->
+                <Frame BackgroundColor="{StaticResource CardBackground}" 
+                       BorderColor="{StaticResource Gray600}" 
+                       CornerRadius="16" 
+                       HasShadow="True" 
+                       Padding="16">
+                    <StackLayout Spacing="12">
+                        <Label Text="🔍 Buscar Libros" 
+                               TextColor="{StaticResource Primary}" 
+                               FontAttributes="Bold" 
+                               FontSize="16"/>
+                        
+                        <Border BackgroundColor="{StaticResource Gray800}" 
+                                Stroke="{StaticResource Gray600}" 
+                                StrokeThickness="1" 
+                                StrokeShape="RoundRectangle 12">
+                            <Entry x:Name="EntryBuscar" 
+                                   Placeholder="Buscar por título, autor o género..." 
+                                   TextChanged="EntryBuscar_TextChanged" 
+                                   ClearButtonVisibility="WhileEditing"
+                                   BackgroundColor="Transparent"
+                                   TextColor="{StaticResource Gray200}"
+                                   PlaceholderColor="{StaticResource Gray500}"
+                                   FontSize="14"
+                                   Margin="12,8"/>
+                        </Border>
                     </StackLayout>
                 </Frame>
 
-                <!-- Lista de libros -->
-                <ListView x:Name="ListaLibros" HasUnevenRows="True" SeparatorVisibility="Default">
-                    <ListView.ItemTemplate>
-                        <DataTemplate>
-                            <ViewCell>
-                                <Grid Padding="10" ColumnDefinitions="Auto, *">
-                                    <!-- Imagen de portada -->
-                                    <Image Source="{Binding UrlPortada}" 
-                                           WidthRequest="60" 
-                                           HeightRequest="90"
-                                           Aspect="AspectFill"
-                                           Grid.Column="0"
-                                           Margin="0,0,10,0"/>
+                <!-- Lista de libros con diseño mejorado -->
+                <Frame BackgroundColor="{StaticResource CardBackground}" 
+                       BorderColor="{StaticResource Gray600}" 
+                       CornerRadius="16" 
+                       HasShadow="True" 
+                       Padding="8">
+                    <StackLayout>
+                        <Label Text="📖 Mis Libros" 
+                               TextColor="{StaticResource Primary}" 
+                               FontAttributes="Bold" 
+                               FontSize="18" 
+                               Margin="12,8,12,16"/>
+                        
+                        <ListView x:Name="ListaLibros" 
+                                  HasUnevenRows="True" 
+                                  SeparatorVisibility="None"
+                                  BackgroundColor="Transparent"
+                                  SelectionMode="None">
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <ViewCell>
+                                        <Frame BackgroundColor="{StaticResource Gray800}" 
+                                               BorderColor="{StaticResource Gray700}" 
+                                               CornerRadius="12" 
+                                               Margin="8,4" 
+                                               Padding="16"
+                                               HasShadow="False">
+                                            <Grid ColumnDefinitions="Auto, *, Auto" 
+                                                  RowDefinitions="Auto, Auto, Auto, Auto" 
+                                                  ColumnSpacing="16" 
+                                                  RowSpacing="8">
+                                                
+                                                <!-- Imagen de portada mejorada -->
+                                                <Border Grid.Column="0" 
+                                                        Grid.RowSpan="4" 
+                                                        BackgroundColor="{StaticResource Gray700}" 
+                                                        Stroke="{StaticResource Primary}" 
+                                                        StrokeThickness="2" 
+                                                        StrokeShape="RoundRectangle 8"
+                                                        WidthRequest="70" 
+                                                        HeightRequest="100">
+                                                    <Image Source="{Binding UrlPortada}" 
+                                                           Aspect="AspectFill"
+                                                           WidthRequest="70" 
+                                                           HeightRequest="100"/>
+                                                </Border>
 
-                                    <!-- Detalles del libro -->
-                                    <StackLayout Grid.Column="1">
-                                        <Label Text="{Binding Titulo}" FontAttributes="Bold" FontSize="16"/>
-                                        <Label Text="{Binding Autor}" FontSize="14"/>
-                                        <Label Text="{Binding Genero}" FontSize="12" TextColor="Gray"/>
-                                        <Label Text="{Binding AnioPublicacion, StringFormat='Año: {0}'}" FontSize="12" TextColor="Gray"/>
+                                                <!-- Título del libro -->
+                                                <Label Grid.Column="1" 
+                                                       Grid.Row="0" 
+                                                       Text="{Binding Titulo}" 
+                                                       TextColor="{StaticResource Primary}" 
+                                                       FontAttributes="Bold" 
+                                                       FontSize="16" 
+                                                       MaxLines="2" 
+                                                       LineBreakMode="TailTruncation"/>
 
-                                        <HorizontalStackLayout Padding="5">
-                                            <Button Text="Editar" Clicked="ButtonEditar_Clicked"
-                                                    CornerRadius="15" BackgroundColor="Black" TextColor="White"
-                                                    CommandParameter="{Binding .}"/>
-                                            <Button Text="Eliminar" Clicked="ButtonEliminar_Clicked"
-                                                    Margin="10,0,0,0" BackgroundColor="Red" TextColor="White"
-                                                    CornerRadius="15" CommandParameter="{Binding .}"/>
-                                        </HorizontalStackLayout>
-                                    </StackLayout>
-                                </Grid>
-                            </ViewCell>
-                        </DataTemplate>
-                    </ListView.ItemTemplate>
-                </ListView>
+                                                <!-- Autor -->
+                                                <StackLayout Grid.Column="1" 
+                                                            Grid.Row="1" 
+                                                            Orientation="Horizontal" 
+                                                            Spacing="8">
+                                                    <Label Text="👤" 
+                                                           TextColor="{StaticResource Gray400}" 
+                                                           FontSize="12"/>
+                                                    <Label Text="{Binding Autor}" 
+                                                           TextColor="{StaticResource Gray200}" 
+                                                           FontSize="14"/>
+                                                </StackLayout>
+
+                                                <!-- Género -->
+                                                <StackLayout Grid.Column="1" 
+                                                            Grid.Row="2" 
+                                                            Orientation="Horizontal" 
+                                                            Spacing="8">
+                                                    <Label Text="🏷️" 
+                                                           TextColor="{StaticResource Gray400}" 
+                                                           FontSize="12"/>
+                                                    <Border BackgroundColor="{StaticResource Gray700}" 
+                                                            Stroke="{StaticResource Primary}" 
+                                                            StrokeThickness="1" 
+                                                            StrokeShape="RoundRectangle 12" 
+                                                            Padding="8,4">
+                                                        <Label Text="{Binding Genero}" 
+                                                               TextColor="{StaticResource Primary}" 
+                                                               FontSize="12" 
+                                                               FontAttributes="Bold"/>
+                                                    </Border>
+                                                </StackLayout>
+
+                                                <!-- Año de publicación -->
+                                                <StackLayout Grid.Column="1" 
+                                                            Grid.Row="3" 
+                                                            Orientation="Horizontal" 
+                                                            Spacing="8">
+                                                    <Label Text="📅" 
+                                                           TextColor="{StaticResource Gray400}" 
+                                                           FontSize="12"/>
+                                                    <Label Text="{Binding AnioPublicacion, StringFormat='Año {0}'}" 
+                                                           TextColor="{StaticResource Gray400}" 
+                                                           FontSize="12"/>
+                                                </StackLayout>
+
+                                                <!-- Botones de acción -->
+                                                <StackLayout Grid.Column="2" 
+                                                            Grid.RowSpan="4" 
+                                                            Spacing="8" 
+                                                            VerticalOptions="Center">
+                                                    <Button Text="✏️" 
+                                                            Clicked="ButtonEditar_Clicked"
+                                                            CommandParameter="{Binding .}"
+                                                            BackgroundColor="{StaticResource Primary}"
+                                                            TextColor="{StaticResource Black}"
+                                                            CornerRadius="20"
+                                                            WidthRequest="40"
+                                                            HeightRequest="40"
+                                                            FontSize="16"
+                                                            Padding="0"/>
+                                                    
+                                                    <Button Text="🗑️" 
+                                                            Clicked="ButtonEliminar_Clicked"
+                                                            CommandParameter="{Binding .}"
+                                                            Style="{StaticResource DeleteButton}"
+                                                            CornerRadius="20"
+                                                            WidthRequest="40"
+                                                            HeightRequest="40"
+                                                            FontSize="16"
+                                                            Padding="0"/>
+                                                </StackLayout>
+                                            </Grid>
+                                        </Frame>
+                                    </ViewCell>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </StackLayout>
+                </Frame>
             </StackLayout>
         </ScrollView>
 
-        <!-- Botón flotante para agregar libro -->
-        <Button x:Name="BtnAgregarLibro" Text="+" FontSize="30" FontAttributes="Bold"
-                BackgroundColor="#007ACC" TextColor="White" CornerRadius="28"
-                WidthRequest="56" HeightRequest="56" HorizontalOptions="End"
-                VerticalOptions="End" Margin="0,0,20,20" Clicked="BtnAgregarLibro_Clicked"/>
+        <!-- Botón flotante mejorado con efecto neón -->
+        <Border BackgroundColor="{StaticResource Primary}" 
+                Stroke="{StaticResource Tertiary}" 
+                StrokeThickness="2" 
+                StrokeShape="RoundRectangle 28"
+                WidthRequest="56" 
+                HeightRequest="56" 
+                HorizontalOptions="End"
+                VerticalOptions="End" 
+                Margin="0,0,20,20">
+            <Border.Shadow>
+                <Shadow Brush="{StaticResource Primary}" 
+                        Offset="0,0" 
+                        Radius="16" 
+                        Opacity="0.6"/>
+            </Border.Shadow>
+            <Button x:Name="BtnAgregarLibro" 
+                    Text="+" 
+                    FontSize="24" 
+                    FontAttributes="Bold"
+                    BackgroundColor="Transparent" 
+                    TextColor="{StaticResource Black}" 
+                    CornerRadius="28"
+                    WidthRequest="56" 
+                    HeightRequest="56"
+                    Clicked="BtnAgregarLibro_Clicked"
+                    BorderWidth="0"
+                    Padding="0"/>
+        </Border>
+
+        <!-- Overlay para estado vacío (opcional) -->
+        <StackLayout x:Name="EmptyStateLayout" 
+                     IsVisible="False" 
+                     VerticalOptions="Center" 
+                     HorizontalOptions="Center" 
+                     Spacing="20" 
+                     Padding="40">
+            <Label Text="📚" 
+                   FontSize="64" 
+                   HorizontalOptions="Center" 
+                   TextColor="{StaticResource Gray500}"/>
+            <Label Text="No hay libros en tu biblioteca" 
+                   Style="{StaticResource TitleLabel}" 
+                   HorizontalOptions="Center"/>
+            <Label Text="Agrega tu primer libro tocando el botón +" 
+                   Style="{StaticResource SubtitleLabel}" 
+                   HorizontalOptions="Center" 
+                   HorizontalTextAlignment="Center"/>
+        </StackLayout>
     </Grid>
 </ContentPage>

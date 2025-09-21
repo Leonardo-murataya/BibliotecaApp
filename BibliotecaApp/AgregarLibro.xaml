@@ -2,27 +2,193 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="BibliotecaApp.AgregarLibro"
-             Title="Agregar Libro">
+             Title="Agregar Libro"
+             BackgroundColor="{StaticResource DarkBackground}">
 
     <ScrollView>
-        <VerticalStackLayout Padding="15" Spacing="10">
-            <Label Text="Título:" />
-            <Entry x:Name="titulo" Keyboard="Text"/>
+        <StackLayout Spacing="24" Padding="20">
+            <!-- Header -->
+            <Frame BackgroundColor="{StaticResource CardBackground}" 
+                   BorderColor="{StaticResource Primary}" 
+                   CornerRadius="16" 
+                   HasShadow="True" 
+                   Padding="20">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <StackLayout Grid.Column="0">
+                        <Label Text="📝 Nuevo Libro" 
+                               Style="{StaticResource TitleLabel}" 
+                               FontSize="22"/>
+                        <Label Text="Agrega un libro a tu colección" 
+                               Style="{StaticResource SubtitleLabel}" 
+                               FontSize="14"/>
+                    </StackLayout>
+                    
+                    <BoxView Grid.Column="1" 
+                             BackgroundColor="{StaticResource Primary}" 
+                             WidthRequest="4" 
+                             HeightRequest="40" 
+                             CornerRadius="2"/>
+                </Grid>
+            </Frame>
 
-            <Label Text="Autor:" />
-            <Entry x:Name="autor" Keyboard="Text"/>
+            <!-- Formulario -->
+            <Frame BackgroundColor="{StaticResource CardBackground}" 
+                   BorderColor="{StaticResource Gray600}" 
+                   CornerRadius="16" 
+                   HasShadow="True" 
+                   Padding="20">
+                <StackLayout Spacing="20">
+                    <!-- Título -->
+                    <StackLayout Spacing="8">
+                        <Label Text="📖 Título del libro" 
+                               TextColor="{StaticResource Primary}" 
+                               FontAttributes="Bold" 
+                               FontSize="16"/>
+                        <Border BackgroundColor="{StaticResource Gray800}" 
+                                Stroke="{StaticResource Gray600}" 
+                                StrokeThickness="1" 
+                                StrokeShape="RoundRectangle 12">
+                            <Entry x:Name="titulo" 
+                                   Placeholder="Ingresa el título del libro..." 
+                                   Keyboard="Text"
+                                   BackgroundColor="Transparent"
+                                   TextColor="{StaticResource Gray200}"
+                                   PlaceholderColor="{StaticResource Gray500}"
+                                   Margin="16,12"/>
+                        </Border>
+                    </StackLayout>
 
-            <Label Text="Género:" />
-            <Entry x:Name="genero" Keyboard="Text"/>
+                    <!-- Autor -->
+                    <StackLayout Spacing="8">
+                        <Label Text="👤 Autor" 
+                               TextColor="{StaticResource Primary}" 
+                               FontAttributes="Bold" 
+                               FontSize="16"/>
+                        <Border BackgroundColor="{StaticResource Gray800}" 
+                                Stroke="{StaticResource Gray600}" 
+                                StrokeThickness="1" 
+                                StrokeShape="RoundRectangle 12">
+                            <Entry x:Name="autor" 
+                                   Placeholder="Nombre del autor..." 
+                                   Keyboard="Text"
+                                   BackgroundColor="Transparent"
+                                   TextColor="{StaticResource Gray200}"
+                                   PlaceholderColor="{StaticResource Gray500}"
+                                   Margin="16,12"/>
+                        </Border>
+                    </StackLayout>
 
-            <Label Text="Año de publicación:" />
-            <Entry x:Name="anioPublicacion" Keyboard="Numeric"/>
+                    <!-- Género -->
+                    <StackLayout Spacing="8">
+                        <Label Text="🏷️ Género" 
+                               TextColor="{StaticResource Primary}" 
+                               FontAttributes="Bold" 
+                               FontSize="16"/>
+                        <Border BackgroundColor="{StaticResource Gray800}" 
+                                Stroke="{StaticResource Gray600}" 
+                                StrokeThickness="1" 
+                                StrokeShape="RoundRectangle 12">
+                            <Entry x:Name="genero" 
+                                   Placeholder="Ej: Ficción, Romance, Ciencia..." 
+                                   Keyboard="Text"
+                                   BackgroundColor="Transparent"
+                                   TextColor="{StaticResource Gray200}"
+                                   PlaceholderColor="{StaticResource Gray500}"
+                                   Margin="16,12"/>
+                        </Border>
+                    </StackLayout>
 
-            <Label Text="URL de la portada (opcional):" />
-            <Entry x:Name="urlPortada" Keyboard="Url"/>
+                    <!-- Año de publicación -->
+                    <StackLayout Spacing="8">
+                        <Label Text="📅 Año de publicación" 
+                               TextColor="{StaticResource Primary}" 
+                               FontAttributes="Bold" 
+                               FontSize="16"/>
+                        <Border BackgroundColor="{StaticResource Gray800}" 
+                                Stroke="{StaticResource Gray600}" 
+                                StrokeThickness="1" 
+                                StrokeShape="RoundRectangle 12">
+                            <Entry x:Name="anioPublicacion" 
+                                   Placeholder="Ej: 2023" 
+                                   Keyboard="Numeric"
+                                   BackgroundColor="Transparent"
+                                   TextColor="{StaticResource Gray200}"
+                                   PlaceholderColor="{StaticResource Gray500}"
+                                   Margin="16,12"/>
+                        </Border>
+                    </StackLayout>
 
-            <Button Text="Guardar" Clicked="ButtonGuardar_Clicked" 
-                    CornerRadius="15" BackgroundColor="Black" TextColor="White"/>
-        </VerticalStackLayout>
+                    <!-- URL de la portada -->
+                    <StackLayout Spacing="8">
+                        <Label Text="🖼️ Portada (opcional)" 
+                               TextColor="{StaticResource Primary}" 
+                               FontAttributes="Bold" 
+                               FontSize="16"/>
+                        <Border BackgroundColor="{StaticResource Gray800}" 
+                                Stroke="{StaticResource Gray600}" 
+                                StrokeThickness="1" 
+                                StrokeShape="RoundRectangle 12">
+                            <Entry x:Name="urlPortada" 
+                                   Placeholder="URL de la imagen de portada..." 
+                                   Keyboard="Url"
+                                   BackgroundColor="Transparent"
+                                   TextColor="{StaticResource Gray200}"
+                                   PlaceholderColor="{StaticResource Gray500}"
+                                   Margin="16,12"/>
+                        </Border>
+                    </StackLayout>
+                </StackLayout>
+            </Frame>
+
+            <!-- Botón de guardar -->
+            <Frame BackgroundColor="Transparent" 
+                   BorderColor="Transparent" 
+                   HasShadow="False" 
+                   Padding="0">
+                <Border BackgroundColor="{StaticResource Primary}" 
+                        Stroke="{StaticResource Tertiary}" 
+                        StrokeThickness="2" 
+                        StrokeShape="RoundRectangle 16"
+                        Padding="0">
+                    <Border.Shadow>
+                        <Shadow Brush="{StaticResource Primary}" 
+                                Offset="0,4" 
+                                Radius="12" 
+                                Opacity="0.4"/>
+                    </Border.Shadow>
+                    <Button Text="💾 Guardar Libro" 
+                            Clicked="ButtonGuardar_Clicked"
+                            BackgroundColor="Transparent" 
+                            TextColor="{StaticResource Black}"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            Padding="20,16"
+                            BorderWidth="0"/>
+                </Border>
+            </Frame>
+
+            <!-- Información adicional -->
+            <Frame BackgroundColor="{StaticResource Gray800}" 
+                   BorderColor="{StaticResource Gray700}" 
+                   CornerRadius="12" 
+                   HasShadow="False" 
+                   Padding="16">
+                <StackLayout Orientation="Horizontal" Spacing="12">
+                    <Label Text="💡" 
+                           FontSize="16" 
+                           VerticalOptions="Start"/>
+                    <Label Text="Todos los campos son obligatorios excepto la URL de la portada. Si no proporcionas una imagen, se usará una portada predeterminada." 
+                           TextColor="{StaticResource Gray300}" 
+                           FontSize="13" 
+                           LineBreakMode="WordWrap" 
+                           VerticalOptions="Center"/>
+                </StackLayout>
+            </Frame>
+        </StackLayout>
     </ScrollView>
 </ContentPage>
